@@ -1,0 +1,277 @@
+{
+	"info": {
+		"_postman_id": "6a94df00-a625-48e0-81f4-a2221a9ad41d",
+		"name": "RideShare API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47886755"
+	},
+	"item": [
+		{
+			"name": "RegisterUser",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"john_is_a_doe\",\r\n    \"password\": \"password123\",\r\n    \"role\": \"ROLE_USER\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "RegisterDriver",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"driver_for_john_doe\",\r\n    \"password\": \"JohnDoeFanboy\",\r\n    \"role\": \"ROLE_DRIVER\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginUser",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"john_is_a_doe\",\r\n    \"password\": \"password123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "RequestRide",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqb2huX2lzX2FfZG9lIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc2NTIxNTg2OSwiZXhwIjoxNzY1MzAyMjY5fQ.oX79YAyl-X0J30God3GGF4063Dhip7vW9VVCiyZmSKs",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"pickupLocation\": \"Velankanni Hostel Block\",\r\n    \"dropLocation\": \"Main Campus Gate\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/api/v1/rides",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"rides"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginDriver",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"driver_for_john_doe\",\r\n    \"password\": \"JohnDoeFanboy\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8081/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DriverViewRides",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJfZm9yX2pvaG5fZG9lIiwicm9sZSI6IlJPTEVfRFJJVkVSIiwiaWF0IjoxNzY1MjE2MjY3LCJleHAiOjE3NjUzMDI2Njd9.yYrMNa4yH8lsCo1ayj9Gtm82SMDzumZ6dDtgpX_G5vQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"pickupLocation\": \"Velankanni Hostel Block\",\r\n    \"dropLocation\": \"Main Campus Gate\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8081/api/v1/driver/rides/requests",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"driver",
+						"rides",
+						"requests"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DriverAcceptRide",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJfZm9yX2pvaG5fZG9lIiwicm9sZSI6IlJPTEVfRFJJVkVSIiwiaWF0IjoxNzY1MjE2MjY3LCJleHAiOjE3NjUzMDI2Njd9.yYrMNa4yH8lsCo1ayj9Gtm82SMDzumZ6dDtgpX_G5vQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/driver/rides/69370f7b4a80fd5d0e46011c/accept",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"driver",
+						"rides",
+						"69370f7b4a80fd5d0e46011c",
+						"accept"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CompleteRide",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkcml2ZXJfZm9yX2pvaG5fZG9lIiwicm9sZSI6IlJPTEVfRFJJVkVSIiwiaWF0IjoxNzY1MjE2MjY3LCJleHAiOjE3NjUzMDI2Njd9.yYrMNa4yH8lsCo1ayj9Gtm82SMDzumZ6dDtgpX_G5vQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8081/api/v1/rides/69370f7b4a80fd5d0e46011c/complete",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8081",
+					"path": [
+						"api",
+						"v1",
+						"rides",
+						"69370f7b4a80fd5d0e46011c",
+						"complete"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
